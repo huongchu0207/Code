@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_vax_death_logistic",
+  "source_file": "SAS Code/vax_effectiveness_data_processing.sas",
+  "source_blob_sha": "7d9e8e977d1bb8a6b91b0f39efdc52e3d61cb176",
+  "source_commit": "afef6d910c1f5003eea69f73bcb3f4d88c05ddda",
+  "notes": "Adjusted logistic model for death (first dose vs full series, sex, age, tier, Central Falls residence, race) from the case-control section; keep2 is a generated 80-row stand-in; the proc logistic block is unchanged."
+}

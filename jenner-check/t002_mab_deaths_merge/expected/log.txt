@@ -1,0 +1,220 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-ins for the two xlsx files that proc import reads in the original script */
+5          data sf_treatment;
+6          	length firstname lastname $ 20 datebirth $ 10;
+7          	input idl_person_id firstname $ lastname $ datebirth $ resultdate_updated :yymmdd10.;
+8          	format resultdate_updated yymmdd10.;
+9          	datalines;
+16         ;
+17         run;
+
+NOTE: The data set WORK.SF_TREATMENT has 6 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18
+19         data DeathsDemo;
+20         	input idl_person_id date_of_death :yymmdd10. case;
+21         	format date_of_death yymmdd10.;
+22         	datalines;
+26         ;
+27         run;
+
+NOTE: The data set WORK.DEATHSDEMO has 3 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+28
+29
+30
+31         ****************************************************************/
+32         /***     STEP 1: IMPORT MASTER FILE - CREATE LINKING KEYS     ***/
+33         /****************************************************************/;
+34
+35         /* proc import of the xlsx is replaced by the stand-in dataset in autoexec.sas */
+36
+37         data sf_treatment1;
+38         set sf_treatment;
+39         length full_nameA $ 80 id_A_tm $ 80;
+40
+41             first_idl=UPCASE(firstname);
+42             last_idl=UPCASE(lastname);
+43             name1_idl=UPCASE(scan(first_idl,1," "));
+44         * combine first and last;
+45             full_name=CATS(first_idl,last_idl);
+46             full_nameA=CATS(name1_idl,last_idl);
+47         * remove non alpha characters;
+48             full_name=COMPRESS(full_name,'ak');
+49             full_nameA=COMPRESS(full_nameA,'ak');
+50         * identifier #1: full_name_IDl + DOB;
+51             id_A_tm=CATX('_', full_nameA, datebirth);
+52         run;
+
+NOTE: There were 6 observations read from the data set WORK.SF_TREATMENT.
+NOTE: The data set WORK.SF_TREATMENT1 has 6 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+53
+54         proc sort data=sf_treatment1;
+55         by idl_person_id resultdate_updated;
+56         run;
+NOTE: There were 6 observations read from the data set WORK.SF_TREATMENT1.
+NOTE: The data set WORK.SF_TREATMENT1 has 6 observations and 11 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57
+58         *Keep the last pos lab for the merge with deaths;
+59         data part1;
+60         set sf_treatment1;
+61         by idl_person_id;
+62         if last.idl_person_id then output;
+63         run;
+
+NOTE: There were 6 observations read from the data set WORK.SF_TREATMENT1.
+NOTE: The data set WORK.PART1 has 4 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+64
+65         data part1;
+66         set part1;
+67         last_pos = 1;
+68         run;
+
+NOTE: There were 4 observations read from the data set WORK.PART1.
+NOTE: The data set WORK.PART1 has 4 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+69
+70         *Merge back with deaths later;
+71         data part2;
+72         set sf_treatment1;
+73         by idl_person_id;
+74         if last.idl_person_id then delete;
+75         last_pos = 0;
+76         run;
+
+NOTE: There were 6 observations read from the data set WORK.SF_TREATMENT1.
+NOTE: The data set WORK.PART2 has 2 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+77
+78         proc print data = part1(obs=2);
+79         var id_A_tm;
+80         run;
+
+NOTE: There were 2 observations read from the data set WORK.PART1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+81         ****************************************************************/
+82         /***                   STEP 2: DEATHS MERGED                 ***/
+83         /****************************************************************/;
+84
+85         *1. Import daily death spreadsheet;
+86         /* proc import of the xlsx is replaced by the stand-in dataset in autoexec.sas */
+87
+88         data DeathsDemo;
+89         set DeathsDemo;
+90         keep idl_person_id date_of_death case;
+91         run;
+
+NOTE: There were 3 observations read from the data set WORK.DEATHSDEMO.
+NOTE: The data set WORK.DEATHSDEMO has 3 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+92
+93         proc sort data=part1; by idl_person_id; run;
+NOTE: There were 4 observations read from the data set WORK.PART1.
+NOTE: The data set WORK.PART1 has 4 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+94
+95         proc sort data=DeathsDemo;
+96         by idl_person_id; run;
+NOTE: There were 3 observations read from the data set WORK.DEATHSDEMO.
+NOTE: The data set WORK.DEATHSDEMO has 3 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+97
+98         data want;
+99         merge part1(in=inA) DeathsDemo(in=inB);
+100        	by idl_person_id;
+101               if inA;
+102        	length data_source $ 20;
+103          if inA = 1 and inB = 0 then data_source = "sf-tx only";
+104          else if inA = 1 and inB = 1 then data_source = "both";
+105          else if inA = 0 and inB = 1 then data_source = "death only";
+106        run;
+
+NOTE: There were 4 observations read from the data set WORK.PART1.
+NOTE: There were 3 observations read from the data set WORK.DEATHSDEMO.
+NOTE: The data set WORK.WANT has 4 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+107
+108        data death_all;
+109        	set want;
+110        	run;
+
+NOTE: There were 4 observations read from the data set WORK.WANT.
+NOTE: The data set WORK.DEATH_ALL has 4 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+111
+112        proc freq data=want;
+113        table data_source;
+114        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+115
+116        proc print data=want;
+117        where data_source = "death only";
+118        run;
+NOTE: No observations were selected from data set WORK.WANT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

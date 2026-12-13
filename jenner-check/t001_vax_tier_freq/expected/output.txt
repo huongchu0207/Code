@@ -1,0 +1,260 @@
+                                                   The Jenner System               08:54 Sunday, December 13, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                       Data Set Name        WORK.VACCINE_OVERALL_FILE    Observations          12
+                       Member Type          DATA                         Variables             7
+                       Engine               PARQUET                      Indexes               0
+                       Created              12/13/2026 08:54:49          Observation Length    64
+                       Last Modified        12/13/2026 08:54:49          Deleted Observations  0
+                       Protection                                        Compressed            NO
+                       Data Set Type                                     Sorted                NO
+                       Label
+                       Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  8192
+Max Obs per Page    127
+Filename            /tmp/work/r_5772d939b81a404c801c62faec448c7d/work/acd75644-70b6-4283-8b45-de30e39165ad/vaccine_overa
+                    ll_file.parquet
+Release Created     1.5.139
+Host Created        LINUX
+Inode Number        15815569
+Access Permission   rw-r--r--
+File Size (bytes)   5419
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                               #    Variable                    Type    Len    Format
+
+                               6    admin_date                  Num       8    YYMMDD10.
+                               4    dose_num                    Num       8
+                               7    recip_address_zip           Num       8
+                               5    recip_dob                   Num       8    YYMMDD10.
+                               1    recip_ethnicity             Char      6
+                               3    recip_official_city_town    Char     20
+                               2    recip_race_1                Char      6
+
+
+                                                   The Jenner System               08:54 Sunday, December 13, 2026     2
+
+                                                   The FREQ Procedure
+
+                                         week_mmwr                   Frequency
+                                         -------------------------------------
+                                         1/3/21-1/9/21 (Week 1)             2
+                                         1/10/21-1/16/21 (Week 2)           1
+                                         1/17/21-1/23/21 (Week 3)           1
+                                         1/24/21-1/30/21 (Week 4)           1
+                                         1/31/21-2/6/21 (Week 5)            2
+                                         2/7/21-2/13/21 (Week 6)            1
+
+                                                   The Jenner System               08:54 Sunday, December 13, 2026     3
+
+                                                   The FREQ Procedure
+
+                                        week_mmwr                      Frequency
+                                        ----------------------------------------
+                                        1/24/21-1/30/21 (Week 4)              2
+                                        2/7/21-2/13/21 (Week 6)               1
+                                                                 61           1
+
+                                                   The Jenner System               08:54 Sunday, December 13, 2026     4
+
+                                                   The FREQ Procedure
+
+                                             Table of week_mmwr by race_eth
+
+                 week_mmwr                race_eth
+
+                 Frequency               |Hispanic|Asian (n|Black or|White (n|Other ra|Unknown,|  Total
+                                         | or Lati|on-Hispa| African|on-Hispa|ce (non-| pending|
+                                         |no (any |nic or e| America|nic or e|Hispanic| further|
+                                         |race)   |thnicity|n (non-H|thnicity| or ethn| informa|
+                                         |        | unknown|ispanic | unknown|icity un|tion, or|
+                                         |        | or decl|or ethni| or decl|known or| missing|
+                                         |        |ined)   |city unk|ined)   | decline|        |
+                                         |        |        |nown or |        |d)      |        |
+                                         |        |        |declined|        |        |        |
+                                         |        |        |)       |        |        |        |
+                 ------------------------+--------+--------+--------+--------+--------+--------+
+                 1/3/21-1/9/21 (Week 1)  |      0 |      0 |      0 |      2 |      0 |      0 |      2
+                 ------------------------+--------+--------+--------+--------+--------+--------+
+                 1/10/21-1/16/21 (Week 2)|      1 |      0 |      0 |      0 |      0 |      0 |      1
+                 ------------------------+--------+--------+--------+--------+--------+--------+
+                 1/17/21-1/23/21 (Week 3)|      0 |      0 |      1 |      0 |      0 |      0 |      1
+                 ------------------------+--------+--------+--------+--------+--------+--------+
+                 1/24/21-1/30/21 (Week 4)|      0 |      1 |      0 |      0 |      0 |      0 |      1
+                 ------------------------+--------+--------+--------+--------+--------+--------+
+                 1/31/21-2/6/21 (Week 5) |      1 |      0 |      0 |      0 |      0 |      1 |      2
+                 ------------------------+--------+--------+--------+--------+--------+--------+
+                 2/7/21-2/13/21 (Week 6) |      0 |      0 |      0 |      0 |      1 |      0 |      1
+                 ------------------------+--------+--------+--------+--------+--------+--------+
+                 Total                          2        1        1        2        1        1        8
+
+
+                                                   The Jenner System               08:54 Sunday, December 13, 2026     5
+
+                                                   The FREQ Procedure
+
+                                             Table of week_mmwr by race_eth
+
+                             week_mmwr                   race_eth
+
+                             Frequency                  |Hispanic|Black or|White (n|  Total
+                                                        | or Lati| African|on-Hispa|
+                                                        |no (any | America|nic or e|
+                                                        |race)   |n (non-H|thnicity|
+                                                        |        |ispanic | unknown|
+                                                        |        |or ethni| or decl|
+                                                        |        |city unk|ined)   |
+                                                        |        |nown or |        |
+                                                        |        |declined|        |
+                                                        |        |)       |        |
+                             ---------------------------+--------+--------+--------+
+                             1/24/21-1/30/21 (Week 4)   |      0 |      0 |      2 |      2
+                             ---------------------------+--------+--------+--------+
+                             2/7/21-2/13/21 (Week 6)    |      0 |      1 |      0 |      1
+                             ---------------------------+--------+--------+--------+
+                                                      61|      1 |      0 |      0 |      1
+                             ---------------------------+--------+--------+--------+
+                             Total                             1        1        2        4
+
+
+                                                   The Jenner System               08:54 Sunday, December 13, 2026     6
+
+                                                   The FREQ Procedure
+
+                                             Table of week_mmwr by agegroup
+
+                                   week_mmwr                agegroup
+
+                                   Frequency               |75+     |<75     |  Total
+                                   ------------------------+--------+--------+
+                                   1/3/21-1/9/21 (Week 1)  |      2 |      0 |      2
+                                   ------------------------+--------+--------+
+                                   1/10/21-1/16/21 (Week 2)|      0 |      1 |      1
+                                   ------------------------+--------+--------+
+                                   1/17/21-1/23/21 (Week 3)|      0 |      1 |      1
+                                   ------------------------+--------+--------+
+                                   1/24/21-1/30/21 (Week 4)|      0 |      1 |      1
+                                   ------------------------+--------+--------+
+                                   1/31/21-2/6/21 (Week 5) |      0 |      2 |      2
+                                   ------------------------+--------+--------+
+                                   2/7/21-2/13/21 (Week 6) |      0 |      1 |      1
+                                   ------------------------+--------+--------+
+                                   Total                          2        6        8
+
+
+                                                   The Jenner System               08:54 Sunday, December 13, 2026     7
+
+                                                   The FREQ Procedure
+
+                                             Table of week_mmwr by agegroup
+
+                                 week_mmwr                   agegroup
+
+                                 Frequency                  |75+     |<75     |  Total
+                                 ---------------------------+--------+--------+
+                                 1/24/21-1/30/21 (Week 4)   |      2 |      0 |      2
+                                 ---------------------------+--------+--------+
+                                 2/7/21-2/13/21 (Week 6)    |      0 |      1 |      1
+                                 ---------------------------+--------+--------+
+                                                          61|      0 |      1 |      1
+                                 ---------------------------+--------+--------+
+                                 Total                             2        2        4
+
+
+                                                   The Jenner System               08:54 Sunday, December 13, 2026     8
+
+                                                   The FREQ Procedure
+
+                                         week_mmwr                   Frequency
+                                         -------------------------------------
+                                         1/24/21-1/30/21 (Week 4)           1
+                                         1/31/21-2/6/21 (Week 5)            1
+
+                                                   The Jenner System               08:54 Sunday, December 13, 2026     9
+
+                                                   The FREQ Procedure
+
+                                        week_mmwr                      Frequency
+                                        ----------------------------------------
+                                                                 61           1
+
+                                                   The Jenner System               08:54 Sunday, December 13, 2026    10
+
+                                                   The FREQ Procedure
+
+                                             Table of week_mmwr by agegroup
+
+                                       week_mmwr                agegroup
+
+                                       Frequency               |<75     |  Total
+                                       ------------------------+--------+
+                                       1/24/21-1/30/21 (Week 4)|      1 |      1
+                                       ------------------------+--------+
+                                       1/31/21-2/6/21 (Week 5) |      1 |      1
+                                       ------------------------+--------+
+                                       Total                          2        2
+
+
+                                                   The Jenner System               08:54 Sunday, December 13, 2026    11
+
+                                                   The FREQ Procedure
+
+                                             Table of week_mmwr by agegroup
+
+                                     week_mmwr                    agegroup
+
+                                     Frequency                   |<75     |  Total
+                                     ----------------------------+--------+
+                                                              61 |      1 |      1
+                                     ----------------------------+--------+
+                                     Total                              1        1
+
+
+                                                   The Jenner System               08:54 Sunday, December 13, 2026    12
+
+                                                  The MEANS Procedure
+
+                                             Analysis Variable : num_dose
+
+                                                          N
+                            week_mmwr                   Obs          Median            Mean
+                            ---------------------------------------------------------------
+                            1/3/21-1/9/21 (Week 1)        2       1.0000000       1.0000000
+
+                            1/10/21-1/16/21 (Week 2)      1       1.0000000       1.0000000
+
+                            1/17/21-1/23/21 (Week 3)      1       1.0000000       1.0000000
+
+                            1/24/21-1/30/21 (Week 4)      2       1.5000000       1.5000000
+
+                            1/31/21-2/6/21 (Week 5)       2       1.0000000       1.0000000
+
+                            2/7/21-2/13/21 (Week 6)       2       1.0000000       1.0000000
+
+                            61                            1       1.0000000       1.0000000
+                            ---------------------------------------------------------------
+
+
+                                                   The Jenner System               08:54 Sunday, December 13, 2026    13
+
+                                                  The MEANS Procedure
+
+                                             Analysis Variable : num_dose
+
+                                                          N
+                            week_mmwr                   Obs          Median            Mean
+                            ---------------------------------------------------------------
+                            1/24/21-1/30/21 (Week 4)      1       1.0000000       1.0000000
+
+                            1/31/21-2/6/21 (Week 5)       1       1.0000000       1.0000000
+
+                            61                            1       1.0000000       1.0000000
+                            ---------------------------------------------------------------
+

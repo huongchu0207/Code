@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_mab_deaths_merge",
+  "source_file": "SAS Code/MAB_Data_Processing.sas",
+  "source_blob_sha": "5fc2f5083e212449eb366d2d60ad3bc091989aac",
+  "source_commit": "afef6d910c1f5003eea69f73bcb3f4d88c05ddda",
+  "notes": "Linking-key build, last-positive-lab split and deaths merge from the MAB script (steps 1-2); the two xlsx imports are replaced by small stand-in datasets in autoexec.sas; all data/sort/merge/freq steps unchanged."
+}
