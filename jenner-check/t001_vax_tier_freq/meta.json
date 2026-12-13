@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_vax_tier_freq",
+  "source_file": "SAS Code/Coding challenges for new team members.sas",
+  "source_blob_sha": "519d3b39a01b791cf9d0c3fb281171413bdf1a5e",
+  "source_commit": "afef6d910c1f5003eea69f73bcb3f4d88c05ddda",
+  "notes": "Vaccine-administration tier/Central Falls tabulations by MMWR week; the xlsx import is replaced by a 12-row stand-in dataset (autoexec.sas) and the ODS EXCEL path is made relative; all analysis steps unchanged."
+}

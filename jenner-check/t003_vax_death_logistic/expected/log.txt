@@ -1,0 +1,38 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for keep2, the matched case-control table built earlier in the original script */
+5          data keep2;
+6          	do i = 1 to 80;
+7          		first_or_full = mod(i, 2);
+8          		sex2 = mod(floor(i / 2), 2);
+9          		cc_resident = mod(floor(i / 3), 2);
+10         		tier = 1 + mod(i, 3);
+11         		race_mod = 1 + mod(floor(i / 5), 4);
+12         		age = 55 + mod(i * 7, 35);
+13         		die = (mod(i * 5 + floor(i / 4), 7) < 2 + (first_or_full = 0));
+14         		output;
+15         	end;
+16         	drop i;
+17         run;
+
+NOTE: The data set WORK.KEEP2 has 80 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18
+19
+20         proc logistic DATA=keep2;
+21         /*where race_mod ne 4;*/
+22         CLASS first_or_full (ref = '0' ) sex2 (ref = '0' ) tier (ref = '3') CC_resident (ref = '0' ) race_mod (ref='1')/ PARAM=REF;
+23         model die(event='1') = first_or_full sex2 age tier CC_resident race_mod;
+24         /*exact first_or_full sex2 age tier CC_resident race_mod /estimate = both;*/
+25         RUN;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

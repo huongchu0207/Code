@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-13T08:55:53.577564Z",
+  "_captured_run_id": "r_bd76ff0f260c4f99af277f302c741446",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.KEEP2 has 80 observations and 7 variables.",
+    "NOTE: PROCEDURE LOGISTIC used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
